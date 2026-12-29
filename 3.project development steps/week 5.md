@@ -246,7 +246,7 @@ Write a clean, scannable root `README.md` (recruiters spend **~30–60 seconds**
 - [x] All automated tests green (`pytest` 6/6, `mvn test` 29/29, `npm.cmd run build` zero warnings/errors) + `pg_dump` backup drill verified
 - [x] Secret hygiene confirmed (no `.env`, no `*.sql` dumps, no weak prod `JWT_SECRET`)
 - [ ] Live cloud deployment verified over HTTPS *(ready to deploy on Neon/Render/Vercel using your cloud accounts — configs `vercel.json`, `_redirects`, dynamic `$PORT`, and `/app/datasets` already baked in)*
-- [ ] `docs/screenshots/` populated with 6–7 clean screenshots *(capture guide added in `docs/screenshots/README.md`)*
+- [x] `docs/screenshots/` populated with 6–7 clean screenshots *(all 7 screenshots captured, reviewed & embedded in root `README.md`)*
 - [x] Root portfolio `README.md` completed (Mermaid diagrams, quick start, Mendeley DOIs, `SYNTHETIC_CALIBRATED_DEMO` disclosure, limitations, cloud deploy & backup guides, docs links)
 - [x] Committed, tagged (`v1.0.0-mvp`), and pushed to GitHub (`origin/main --tags`)
 

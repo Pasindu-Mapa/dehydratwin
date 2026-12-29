@@ -12,6 +12,24 @@
 
 > **Scope Boundary:** Mechanical / machine food dehydration only. Open-sun drying, solar dryers, and external weather APIs are intentionally excluded.
 
+![DehydraTwin Drying Kinetics & Residual Diagnostics](docs/screenshots/03-batch-kinetics-charts.png)
+
+---
+
+## Application Screenshots
+
+| Login & Sandbox Roles | Production Batches Dashboard |
+| :---: | :---: |
+| ![Login Page](docs/screenshots/01-login.png) | ![Dashboard](docs/screenshots/02-dashboard.png) |
+
+| HACCP `HOLD` & QR Traceability | Immutable Audit Log (`OWNER_ADMIN`) |
+| :---: | :---: |
+| ![HOLD & Approval Gate](docs/screenshots/04-haccp-hold-approval.png) | ![Immutable Audit Log](docs/screenshots/05-audit-log.png) |
+
+| Public QR Trace Page (Privacy-Safe) | A4 Printable Compliance Certificate |
+| :---: | :---: |
+| ![Public QR Trace Page](docs/screenshots/06-public-qr-trace.png) | ![Printable Certificate](docs/screenshots/07-print-certificate.png) |
+
 ---
 
 ## 1. Problems Solved
