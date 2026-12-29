@@ -48,6 +48,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/v1/public/trace/**").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/register").hasRole("OWNER_ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/machines", "/api/v1/machines/**", "/api/v1/foods", "/api/v1/foods/**").hasRole("OWNER_ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/v1/machines", "/api/v1/machines/**", "/api/v1/foods", "/api/v1/foods/**").hasRole("OWNER_ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/batches/*/approve").hasRole("OWNER_ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/audit-events", "/api/v1/audit-events/**").hasRole("OWNER_ADMIN")
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex
