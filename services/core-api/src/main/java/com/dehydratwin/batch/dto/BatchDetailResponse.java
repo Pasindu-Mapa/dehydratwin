@@ -4,6 +4,7 @@ import com.dehydratwin.batch.BatchStatus;
 import com.dehydratwin.haccp.dto.AuditEventResponse;
 import com.dehydratwin.haccp.dto.CcpLogResponse;
 import com.dehydratwin.haccp.dto.CorrectiveActionResponse;
+import com.dehydratwin.kinetics.dto.KineticsRunResponse;
 import com.dehydratwin.profile.dto.FoodProfileResponse;
 import com.dehydratwin.profile.dto.MachineProfileResponse;
 
@@ -22,6 +23,7 @@ public record BatchDetailResponse(
         String createdByEmail,
         String createdByName,
         OffsetDateTime createdAt,
+        List<KineticsRunResponse> kineticsRuns,
         List<CcpLogResponse> ccpLogs,
         List<CorrectiveActionResponse> correctiveActions,
         List<AuditEventResponse> auditEvents

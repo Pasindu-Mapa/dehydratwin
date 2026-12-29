@@ -17,6 +17,10 @@ spring:
     properties:
       hibernate:
         format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
 
 logging:
   pattern:
@@ -30,3 +34,5 @@ app:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
   ml-engine:
     base-url: ${ML_ENGINE_URL:http://localhost:8000}
+  datasets:
+    dir: ${DATASETS_DIR:}

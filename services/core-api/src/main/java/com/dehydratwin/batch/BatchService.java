@@ -16,12 +16,15 @@ import com.dehydratwin.haccp.CorrectiveActionRepository;
 import com.dehydratwin.haccp.CorrectiveActionStatus;
 import com.dehydratwin.haccp.dto.CcpLogResponse;
 import com.dehydratwin.haccp.dto.CorrectiveActionResponse;
+import com.dehydratwin.kinetics.KineticsModelRunRepository;
+import com.dehydratwin.kinetics.dto.KineticsRunResponse;
 import com.dehydratwin.profile.FoodProfile;
 import com.dehydratwin.profile.FoodProfileRepository;
 import com.dehydratwin.profile.MachineProfile;
 import com.dehydratwin.profile.MachineProfileRepository;
 import com.dehydratwin.profile.dto.FoodProfileResponse;
 import com.dehydratwin.profile.dto.MachineProfileResponse;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
@@ -49,7 +52,9 @@ public class BatchService {
     private final UserRepository userRepository;
     private final BatchCcpLogRepository batchCcpLogRepository;
     private final CorrectiveActionRepository correctiveActionRepository;
+    private final KineticsModelRunRepository kineticsModelRunRepository;
     private final AuditEventService auditEventService;
+    private final ObjectMapper objectMapper;
     private final SecureRandom secureRandom = new SecureRandom();
 
     public BatchService(
@@ -59,7 +64,9 @@ public class BatchService {
             UserRepository userRepository,
             BatchCcpLogRepository batchCcpLogRepository,
             CorrectiveActionRepository correctiveActionRepository,
-            AuditEventService auditEventService
+            KineticsModelRunRepository kineticsModelRunRepository,
+            AuditEventService auditEventService,
+            ObjectMapper objectMapper
     ) {
         this.foodBatchRepository = foodBatchRepository;
         this.foodProfileRepository = foodProfileRepository;
@@ -67,7 +74,9 @@ public class BatchService {
         this.userRepository = userRepository;
         this.batchCcpLogRepository = batchCcpLogRepository;
         this.correctiveActionRepository = correctiveActionRepository;
+        this.kineticsModelRunRepository = kineticsModelRunRepository;
         this.auditEventService = auditEventService;
+        this.objectMapper = objectMapper;
     }
 
     @Transactional(readOnly = true)
@@ -132,6 +141,12 @@ public class BatchService {
                         "Food batch not found for id=" + id
                 ));
 
+        List<KineticsRunResponse> kineticsRuns = kineticsModelRunRepository
+                .findByBatchIdOrderByCreatedAtDescIdDesc(id)
+                .stream()
+                .map(run -> KineticsRunResponse.from(run, objectMapper))
+                .toList();
+
         List<CcpLogResponse> ccpLogs = batchCcpLogRepository
                 .findByBatchIdOrderByCreatedAtDescIdDesc(id)
                 .stream()
@@ -155,6 +170,7 @@ public class BatchService {
                 batch.getCreatedBy().getEmail(),
                 batch.getCreatedBy().getFullName(),
                 batch.getCreatedAt(),
+                kineticsRuns,
                 ccpLogs,
                 correctiveActions,
                 auditEventService.findEvents(id, null)

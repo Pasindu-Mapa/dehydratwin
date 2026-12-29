@@ -331,17 +331,17 @@ Git commit (`feat: complete week 3 fastapi kinetics engine, datasets and spring 
 
 ## 6. Week 3 Completion Checklist
 
-- [ ] `datasets/` populated with `ginger.csv`, `beetroot.csv`, `oyster_mushroom.csv` & honest `datasets/README.md` (with Mendeley DOIs)
-- [ ] `services/ml-engine/.venv` & `requirements.txt` installed (no heavy ML bloat)
-- [ ] `kinetics_models.py` fits Newton, Page, Henderson–Pabis (+ optional Modified Page) with `R²`, `RMSE`, `MAE`, residuals & `weight_g` → `MR` support
-- [ ] `schedule.py` generates 3-stage schedule strictly `<= T_cap` + `LKR` cost formula + scientific disclaimer
-- [ ] FastAPI `GET /health` & `POST /ml/kinetics/fit` working with `X-Correlation-Id` echo & OpenAPI `/docs`
-- [ ] `test_kinetics.py` (`pytest`) passes (`TC-05`, `TC-06`, `T_cap`, `weight_g` derivation, bad inputs)
-- [ ] Spring Boot `DryingObservation` & `KineticsModelRun` (`JSONB`) pass `ddl-auto: validate`
-- [ ] `RestClientConfig` + `MlEngineClient` enforce timeouts, propagate `X-Correlation-Id`, and map downtime to `503`
-- [ ] `KineticsController` (`/presets`, `/batches/{id}/kinetics/fit`, `/batches/{id}/kinetics`) + `BatchDetailResponse.kineticsRuns` working
-- [ ] Java unit tests (`mvn test`) + all 10 live integration smoke checks pass
-- [ ] Week 3 changes committed to Git
+- [x] `datasets/` populated with `ginger.csv`, `beetroot.csv`, `oyster_mushroom.csv` & honest `datasets/README.md` (with Mendeley DOIs)
+- [x] `services/ml-engine/.venv` & `requirements.txt` installed (no heavy ML bloat)
+- [x] `kinetics_models.py` fits Newton, Page, Henderson–Pabis (+ optional Modified Page) with `R²`, `RMSE`, `MAE`, residuals & `weight_g` → `MR` support
+- [x] `schedule.py` generates 3-stage schedule strictly `<= T_cap` + `LKR` cost formula + scientific disclaimer
+- [x] FastAPI `GET /health` & `POST /ml/kinetics/fit` working with `X-Correlation-Id` echo & OpenAPI `/docs`
+- [x] `test_kinetics.py` (`pytest`) passes (`TC-05`, `TC-06`, `T_cap`, `weight_g` derivation, bad inputs)
+- [x] Spring Boot `DryingObservation` & `KineticsModelRun` (`JSONB`) pass `ddl-auto: validate`
+- [x] `RestClientConfig` + `MlEngineClient` enforce timeouts, propagate `X-Correlation-Id`, and map downtime to `503`
+- [x] `KineticsController` (`/presets`, `/batches/{id}/kinetics/fit`, `/batches/{id}/kinetics`) + `BatchDetailResponse.kineticsRuns` working
+- [x] Java unit tests (`mvn test`) + all 10 live integration smoke checks pass
+- [x] Week 3 changes committed to Git
 
 ---
 
