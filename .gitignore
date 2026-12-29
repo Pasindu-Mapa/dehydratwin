@@ -40,6 +40,8 @@ ENV/
 .DS_Store
 Thumbs.db
 
-# Logs
+# Logs & local DB backups
 *.log
 logs/
+backup*.sql
+*.dump
