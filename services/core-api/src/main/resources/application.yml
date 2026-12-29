@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: dehydratwin-core-api
+  config:
+    import: optional:file:../../.env[.properties],optional:file:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/${POSTGRES_DB:dehydratwin}
+    username: ${POSTGRES_USER:dehydra_user}
+    password: ${POSTGRES_PASSWORD:dehydra_local_dev_pw_2026}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  pattern:
+    level: "%5p [cid:%X{correlationId:-none}]"
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dehydratwin_local_dev_jwt_hmac_sha256_secret_key_2026_secure}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  ml-engine:
+    base-url: ${ML_ENGINE_URL:http://localhost:8000}
